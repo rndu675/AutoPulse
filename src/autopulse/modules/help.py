@@ -1,5 +1,5 @@
 import streamlit as st
-from utils.style_loader import load_css, clean_html
+from autopulse.utils.style_loader import load_css, clean_html
 
 def app(df):
     """

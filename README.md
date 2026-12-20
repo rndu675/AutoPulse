@@ -43,26 +43,27 @@ Comprehensive documentation and interactive usage guides.
 
 ```text
 .
-├── .gitignore                       # Git ignore file (excludes venv, python cache)
+├── .gitignore                       # Git ignore file (excludes venv, python cache, build files)
+├── .python-version                  # Pinned Python version for uv
 ├── LICENSE                          # MIT License
 ├── README.md                        # Project documentation
-├── app.py                           # Main Streamlit application entry point
-├── requirements.txt                 # Python package dependencies
+├── pyproject.toml                   # Project metadata, build system, and dependencies
+├── uv.lock                          # Locked dependency graph (generated via `uv lock`)
 │
 ├── css/                             # Custom styling rules
-│   ├── footer.css                     # Modern footer styling
-│   ├── header.css                     # Page header layout styling
-│   ├── help.css                       # Help page specific styling
-│   └── home.css                       # Landing page styles
+│   ├── footer.css                   # Modern footer styling
+│   ├── header.css                   # Page header layout styling
+│   ├── help.css                     # Help page specific styling
+│   └── home.css                     # Landing page styles
 │
 ├── data/                            # Data resources
-│   ├── car_price_dataset.csv          # Vehicle market dataset
-│   └── provinces.geojson              # Geographical mapping boundary data
+│   ├── car_price_dataset.csv        # Vehicle market dataset
+│   └── provinces.geojson            # Geographical mapping boundary data
 │
 ├── images/                          # Visual assets & brand elements
-│   ├── image.png                      # Landing page image
-│   ├── logo.png                       # Brand logo
-│   └── icons/                         # SVG icons for dashboard (for faster loading)
+│   ├── image.png                    # Landing page image
+│   ├── logo.png                     # Brand logo
+│   └── icons/                       # SVG icons for dashboard (for faster loading)
 │       ├── brand.svg
 │       ├── calendar.svg
 │       ├── car.svg
@@ -73,16 +74,22 @@ Comprehensive documentation and interactive usage guides.
 ├── models/                          # Trained ML models
 │   └── xgboost_model_artifacts.joblib  # Trained XGBoost model
 │
-├── modules/                         # Application modules
-│   ├── dashboard.py                   # Visual analysis dashboard module
-│   ├── help.py                        # User support and platform guide module
-│   ├── home.py                        # Landing page module
-│   ├── prediction.py                  # Price estimator module
-│   └── statistics.py                  # Statistical testing module
-│
-└── utils/                           # Helper functions
-    ├── data_loader.py                 # Cache supported data load and cleaning
-    └── style_loader.py                # Custom CSS injection
+└── src/
+    └── autopulse/                   # Installable application package
+        ├── __init__.py
+        ├── app.py                   # Main Streamlit application entry point
+        ├── paths.py                 # Centralized project & asset path resolution
+        ├── modules/                 # Application modules
+        │   ├── __init__.py
+        │   ├── dashboard.py         # Visual analysis dashboard module
+        │   ├── help.py              # User support and platform guide module
+        │   ├── home.py              # Landing page module
+        │   ├── prediction.py        # Price estimator module
+        │   └── statistics.py        # Statistical testing module
+        └── utils/                   # Helper functions
+            ├── __init__.py
+            ├── data_loader.py       # Cache supported data load and cleaning
+            └── style_loader.py      # Custom CSS injection
 ```
 
 
@@ -91,8 +98,7 @@ Comprehensive documentation and interactive usage guides.
 
 **Prerequisites**
 
-- Python `3.9` or higher
-- `pip`
+- [`uv`](https://docs.astral.sh/uv/getting-started/installation/) (automatically manages Python `3.12` and `.venv`)
 
 **1. Clone the Repository**
 
@@ -101,31 +107,16 @@ git clone https://github.com/rndu675/AutoPulse.git
 cd AutoPulse
 ```
 
-**2. Set Up a Virtual Environment (Recommended)**
-
-This step is optional but recommended to keep dependencies isolated:
+**2. Sync Dependencies**
 
 ```bash
-# Create virtual environment
-python3 -m venv .venv
-
-# Activate (Linux/macOS):
-source .venv/bin/activate
-
-# Activate (Windows):
-.venv\Scripts\activate
+uv sync
 ```
 
-**3. Install Dependencies**
+**3. Run the Application**
 
 ```bash
-pip install -r requirements.txt
-```
-
-**4. Run the Application**
-
-```bash
-streamlit run app.py
+uv run streamlit run src/autopulse/app.py
 ```
 
 Open [http://localhost:8501](http://localhost:8501) in your browser.

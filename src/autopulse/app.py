@@ -1,15 +1,15 @@
 import streamlit as st
 import base64
-import os
-from utils.data_loader import load_data
-from utils.style_loader import load_css
+from autopulse.paths import IMAGES_DIR
+from autopulse.utils.data_loader import load_data
+from autopulse.utils.style_loader import load_css
 
 # ==============================================================================
 # 1. GLOBAL PAGE CONFIGURATION
 # ==============================================================================
 st.set_page_config(
     page_title="AutoPulse.AI", 
-    page_icon="images/logo.png", 
+    page_icon=str(IMAGES_DIR / "logo.png"), 
     layout="wide",
     initial_sidebar_state="collapsed"
 )
@@ -33,27 +33,27 @@ df = load_data()
 # ==============================================================================
 def show_home():
     """Renders the Home page view of the application."""
-    import modules.home as home
+    import autopulse.modules.home as home
     home.app(df)
 
 def show_dashboard():
     """Renders the Market Insights Dashboard view of the application."""
-    import modules.dashboard as dashboard
+    import autopulse.modules.dashboard as dashboard
     dashboard.app(df)
 
 def show_statistics():
     """Renders the Statistical Validation view of the application."""
-    import modules.statistics as statistics
+    import autopulse.modules.statistics as statistics
     statistics.app(df)
 
 def show_prediction():
     """Renders the Price Predictor view of the application."""
-    import modules.prediction as prediction
+    import autopulse.modules.prediction as prediction
     prediction.app(df)
 
 def show_help():
     """Renders the Help Center and Platform Guide view of the application."""
-    import modules.help as help_module
+    import autopulse.modules.help as help_module
     help_module.app(df)
 
 # ==============================================================================
@@ -68,7 +68,7 @@ pages = [
 ]
 
 pg = st.navigation(pages, position="top")
-st.logo("images/logo.png", size="large")
+st.logo(str(IMAGES_DIR / "logo.png"), size="large")
 
 # Make navigation logo clickable to navigate to the home page.
 st.markdown("""
@@ -100,8 +100,8 @@ pg.run()
 # ==============================================================================
 
 logo_base64 = ""
-logo_path = os.path.join(os.path.dirname(__file__), "images/logo.png")
-if os.path.exists(logo_path):
+logo_path = IMAGES_DIR / "logo.png"
+if logo_path.exists():
     with open(logo_path, "rb") as f:
         logo_base64 = base64.b64encode(f.read()).decode("utf-8")
 

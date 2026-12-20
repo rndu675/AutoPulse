@@ -4,8 +4,8 @@ import numpy as np
 import shap
 import plotly.express as px
 from datetime import datetime
-from utils.data_loader import load_model
-from utils.style_loader import clean_html
+from autopulse.utils.data_loader import load_model
+from autopulse.utils.style_loader import clean_html
 
 # --- Configuration Constants ---
 CONTINUOUS_COLS = ['log_engine_cc', 'age']

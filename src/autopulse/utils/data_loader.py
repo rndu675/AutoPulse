@@ -5,9 +5,10 @@ import os
 import joblib
 import json
 from datetime import datetime
+from autopulse.paths import DATA_DIR, MODELS_DIR
 
 @st.cache_resource
-def load_model(model_path='models/xgboost_model_artifacts.joblib'):
+def load_model(model_path=str(MODELS_DIR / "xgboost_model_artifacts.joblib")):
     """
     Loads and caches the machine learning model artifacts.
     """
@@ -20,17 +21,17 @@ def load_model(model_path='models/xgboost_model_artifacts.joblib'):
     return None
 
 @st.cache_data
-def load_geojson(geojson_path='data/provinces.geojson'):
+def load_geojson(geojson_path=str(DATA_DIR / "provinces.geojson")):
     """
     Loads and caches the GeoJSON file for Sri Lanka provinces.
     """
     if os.path.exists(geojson_path):
-        with open(geojson_path, 'r') as f:
+        with open(geojson_path, "r", encoding="utf-8") as f:
             return json.load(f)
     return None
 
 @st.cache_data
-def load_data(file_path='data/car_price_dataset.csv'):
+def load_data(file_path=str(DATA_DIR / "car_price_dataset.csv")):
     """
     Loads and preprocesses the vehicle dataset.
     """

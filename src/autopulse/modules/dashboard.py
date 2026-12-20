@@ -7,8 +7,8 @@ from scipy.stats import gaussian_kde
 import folium
 import branca.colormap as cm
 import copy
-from utils.data_loader import load_geojson
-from utils.style_loader import load_svg, clean_html
+from autopulse.utils.data_loader import load_geojson
+from autopulse.utils.style_loader import load_svg, clean_html
 
 def app(df):
     """
@@ -665,11 +665,12 @@ def app(df):
                 feature['properties']['median_price'] = f"{data.get('median', 0.0):.1f} Lakhs LKR" if 'median' in data else "No Listings"
                 feature['properties']['listings_count'] = f"{data.get('count', 0):,}" if 'count' in data else "0"
 
-            # Create Folium Map with clean cartodbpositron tiles locked to Sri Lanka bounds
+            # Create Folium Map with clean Esri light gray tiles (no API key required) locked to Sri Lanka bounds
             m = folium.Map(
                 location=[7.8731, 80.7718],
                 zoom_start=6.8,
-                tiles="cartodbpositron",
+                tiles="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+                attr="Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ",
                 width="100%",
                 height="100%",
                 zoom_control=True,

@@ -4,7 +4,7 @@ import numpy as np
 from scipy import stats
 import plotly.express as px
 
-from utils.style_loader import clean_html
+from autopulse.utils.style_loader import clean_html
 
 def render_insight_panel(key_finding, strength, direction, metrics, bullets):
     """

@@ -1,18 +1,17 @@
 # ==============================================================================
 # STYLE LOADER UTILITY
 # ==============================================================================
-import os
+from autopulse.paths import CSS_DIR, ICONS_DIR
 
 def load_css(file_name):
     """
     Reads a stylesheet file from the css directory and wraps it in a <style> block.
     """
-    # Define absolute path to the CSS file
-    css_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "css", file_name)
+    css_path = CSS_DIR / file_name
     
     # Read file contents if file exists
-    if os.path.exists(css_path):
-        with open(css_path, "r") as f:
+    if css_path.exists():
+        with open(css_path, "r", encoding="utf-8") as f:
             return f"<style>{f.read()}</style>"
     return ""
 
@@ -20,9 +19,9 @@ def load_svg(file_name):
     """
     Reads an SVG file from the images/icons directory and returns it as a clean single-line string.
     """
-    svg_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "images", "icons", file_name)
-    if os.path.exists(svg_path):
-        with open(svg_path, "r") as f:
+    svg_path = ICONS_DIR / file_name
+    if svg_path.exists():
+        with open(svg_path, "r", encoding="utf-8") as f:
             # Join lines stripping newlines and leading/trailing indentation
             return "".join(line.strip() for line in f)
     return ""

@@ -1,5 +1,6 @@
 import streamlit as st
-from utils.style_loader import load_css, clean_html
+from autopulse.paths import IMAGES_DIR
+from autopulse.utils.style_loader import load_css, clean_html
 
 def app(df):
     """
@@ -43,7 +44,7 @@ def app(df):
 
     with col_hero_right:
         st.markdown('<div style="margin-top: 30px;">', unsafe_allow_html=True)
-        st.image("images/image.png", width="stretch")
+        st.image(str(IMAGES_DIR / "image.png"), width="stretch")
         st.markdown('</div>', unsafe_allow_html=True)
 
     # --- 2. Why Choose AutoPulse.AI Feature Cards ---

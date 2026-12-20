@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "autopulse"
+version = "0.1.0"
+description = "AutoPulse.AI — Sri Lankan used car market insights and valuation platform built with Streamlit."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "branca",
+    "folium",
+    "joblib",
+    "matplotlib",
+    "numpy",
+    "pandas",
+    "plotly",
+    "scikit-learn",
+    "scipy",
+    "shap",
+    "statsmodels",
+    "streamlit",
+    "xgboost",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/autopulse"]
